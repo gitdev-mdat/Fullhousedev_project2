@@ -10,6 +10,7 @@ import lombok.Setter;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "User")
@@ -64,11 +65,21 @@ public class User extends BaseEntity implements Serializable{
     }
 
     @JsonIgnore
-    @OneToMany(mappedBy = "user")
-    private List<AssignmentBuilding> assignmentBuildings;
+    @ManyToMany(mappedBy = "staffs")
+    private Set<Building> assignedBuildings;
+
+    @JsonIgnore
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+            name = "assignmentcustomer",
+            joinColumns = @JoinColumn(name = "staffid"),
+            inverseJoinColumns = @JoinColumn(name = "customerid")
+    )
+    private Set<Customer> assignedCustomers;
 
     @Override
     public String toString() {
         return "[" + this.userName + "," + this.encrytedPassword + "," + this.userRole + "]";
     }
+
 }

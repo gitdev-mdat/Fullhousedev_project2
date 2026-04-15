@@ -1,8 +1,6 @@
 package com.devon.building.service.impl;
 
-import com.devon.building.constant.SystemConstant;
 import com.devon.building.convertor.BuildingConvertor;
-import com.devon.building.entity.AssignmentBuilding;
 import com.devon.building.entity.Building;
 import com.devon.building.entity.User;
 import com.devon.building.enums.RentType;
@@ -10,21 +8,18 @@ import com.devon.building.model.dto.ResponseDTO;
 import com.devon.building.model.request.BuildingAssignedRequestDTO;
 import com.devon.building.model.request.BuildingCreateRequestDTO;
 import com.devon.building.model.request.BuildingSearchRequest;
-import com.devon.building.model.response.StaffResponseDTO;
-import com.devon.building.repository.AssignmentBuildingRepository;
 import com.devon.building.repository.BuildingRepository;
 import com.devon.building.repository.RentAreaRepository;
 import com.devon.building.repository.UserRepository;
 import com.devon.building.service.BuildingService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.*;
 
 @Service
 @AllArgsConstructor
@@ -32,14 +27,11 @@ public class BuildingServiceImpl implements BuildingService {
     private final BuildingRepository buildingRepository;
 
     private final RentAreaRepository rentAreaRepository;
-
-    private final AssignmentBuildingRepository assignmentBuildingRepository;
-
     private final BuildingConvertor buildingConvertor;
     private final UserRepository userRepository;
 
     @Override
-    public List<Building> search(BuildingSearchRequest req) {
+    public Page<Building> search(BuildingSearchRequest req, Pageable pageable) {
         List<String> typeCodes = req.getTypeCodes();
         boolean noTypeFilter;
         String type0 = null;
@@ -81,7 +73,8 @@ public class BuildingServiceImpl implements BuildingService {
                 noTypeFilter,
                 type0,
                 type1,
-                type2
+                type2,
+                pageable
         );
     }
 
@@ -105,10 +98,7 @@ public class BuildingServiceImpl implements BuildingService {
     @Override
     @Transactional
     public void delete(List<Long> ids) {
-
-            rentAreaRepository.deleteByBuilding_IdIn(ids);
-            assignmentBuildingRepository.deleteByBuilding_IdIn(ids);
-
+        rentAreaRepository.deleteByBuilding_IdIn(ids);
         buildingRepository.deleteAllById(ids);
     }
 
@@ -116,16 +106,15 @@ public class BuildingServiceImpl implements BuildingService {
     @Transactional
     public void assignBuilding(BuildingAssignedRequestDTO dto) {
         Building building = buildingRepository.findById(dto.getBuildingId()).orElseThrow(() -> new EntityNotFoundException("Building not found"));
-        assignmentBuildingRepository.deleteByBuilding_Id(dto.getBuildingId());
-        for (Long i : dto.getStaffIds()) {
-            User user = userRepository.findById(i).orElseThrow(() -> new EntityNotFoundException("User not found"));
-            if (user != null) {
-                AssignmentBuilding assignmentBuilding = new AssignmentBuilding();
-                assignmentBuilding.setBuilding(building);
-                assignmentBuilding.setUser(user);
-                assignmentBuildingRepository.save(assignmentBuilding);
+        Set<User> staffs = new HashSet<>();
+        if (dto.getStaffIds() != null) {
+            for (Long i : dto.getStaffIds()) {
+                User user = userRepository.findById(i).orElseThrow(() -> new EntityNotFoundException("User not found"));
+                staffs.add(user);
             }
         }
+        building.setStaffs(staffs);
+        buildingRepository.save(building);
 
     }
 }
