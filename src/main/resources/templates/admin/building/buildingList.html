@@ -68,7 +68,7 @@
                                     <div class="widget-main">
                                         <div class="row">
                                             <div class="col-sm-6">
-                                                <label for="building-name">Building Name</label>
+                                                <label for="building-name">Tên toà nhà</label>
                                                 <input
                                                         type="text"
                                                         id="building-name"
@@ -79,7 +79,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-6">
-                                                <label for="floor-area">Floor Area</label>
+                                                <label for="floor-area">Diện tích sàn</label>
                                                 <input
                                                         type="text"
                                                         id="floor-area"
@@ -129,7 +129,7 @@
                                         <br />
                                         <div class="row">
                                             <div class="col-sm-4">
-                                                <label>NumberOfBasement</label>
+                                                <label>Số tầng hầm</label>
                                                 <input
                                                         type="number"
                                                         class="form-control"
@@ -138,7 +138,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-4">
-                                                <label>Direction</label>
+                                                <label>Hướng</label>
                                                 <input
                                                         type="text"
                                                         class="form-control"
@@ -159,7 +159,7 @@
                                         <br />
                                         <div class="row">
                                             <div class="col-sm-3">
-                                                <label>RentAreaFrom</label>
+                                                <label>Diện tích thuê từ</label>
                                                 <input
                                                         type="number"
                                                         class="form-control"
@@ -168,7 +168,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-3">
-                                                <label>RentAreaTo</label>
+                                                <label></label>
                                                 <input
                                                         type="number"
                                                         class="form-control"
@@ -177,7 +177,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-3">
-                                                <label>RentPriceFrom</label>
+                                                <label>Diện tích thuê đến</label>
                                                 <input
                                                         type="number"
                                                         class="form-control"
@@ -186,7 +186,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-3">
-                                                <label>RentPriceTo</label>
+                                                <label>Giá thuê từ</label>
                                                 <input
                                                         type="number"
                                                         class="form-control"
@@ -198,7 +198,7 @@
                                         <br />
                                         <div class="row">
                                             <div class="col-sm-4">
-                                                <label>ManagerName</label>
+                                                <label>Tên quản lý</label>
                                                 <input
                                                         type="text"
                                                         class="form-control"
@@ -207,7 +207,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-4">
-                                                <label>ManagerPhone</label>
+                                                <label>Số điện thoại quản lý</label>
                                                 <input
                                                         type="text"
                                                         class="form-control"
@@ -216,7 +216,7 @@
                                                 />
                                             </div>
                                             <div class="col-sm-4">
-                                                <label>Choose Staff</label>
+                                                <label>Chọn nhân viên</label>
                                                 <select
                                                         class="form-control"
                                                         name="staffId"
@@ -286,15 +286,27 @@
                         </div>
                         <div class="row text-right">
                             <a th:href="@{/admin/buildings/edit}">
-                                <button class="btn btn-app btn-success btn-xs">
-                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                <button class="btn btn-app btn-success btn-sm" title="Thêm tòa nhà">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                         fill="currentColor" class="bi bi-building-add" viewBox="0 0 16 16">
+                                        <path
+                                                d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0"/>
+                                        <path
+                                                d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6.5a.5.5 0 0 1-1 0V1H3v14h3v-2.5a.5.5 0 0 1 .5-.5H8v4H3a1 1 0 0 1-1-1z"/>
+                                        <path
+                                                d="M4.5 2a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>
+                                    </svg>
                                 </button>
                             </a>
-                            <button
-                                    class="btn btn-app btn-danger btn-xs"
-                                    id="btnDeleteBuildings"
-                            >
-                                <i class="fa fa-minus" aria-hidden="true"></i>
+                            <button class="btn btn-app btn-danger btn-sm" title="Xóa tòa nhà"
+                                    id="btnDeleteBuildings">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                     class="bi bi-building-fill-dash" viewBox="0 0 16 16">
+                                    <path
+                                            d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M11 12h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1"/>
+                                    <path
+                                            d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7.256A4.5 4.5 0 0 0 12.5 8a4.5 4.5 0 0 0-3.59 1.787A.5.5 0 0 0 9 9.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .39-.187A4.5 4.5 0 0 0 8.027 12H6.5a.5.5 0 0 0-.5.5V16H3a1 1 0 0 1-1-1zm2 1.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5m3 0v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5m3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5M7.5 5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5M4.5 8a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>
+                                </svg>
                             </button>
                         </div>
                         <hr />
